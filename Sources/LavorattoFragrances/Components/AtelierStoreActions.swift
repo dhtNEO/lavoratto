@@ -117,7 +117,7 @@ enum AtelierStoreActions {
         let encodedJSON = (try? String(data: JSONEncoder().encode(usageSlices), encoding: .utf8)) ?? "[]"
 
         let order = OrderRecord(
-            customerName: customerName.isEmpty ? "Cliente do Ateliê" : customerName,
+            customerName: customerName.isEmpty ? "Cliente Lavoratto" : customerName,
             productName: productName,
             customizationSummary: customizationSummary,
             formulaId: formulaId,
@@ -194,7 +194,7 @@ enum AtelierStoreActions {
         }
 
         let order = OrderRecord(
-            customerName: customerName.isEmpty ? "Cliente do Ateliê" : customerName,
+            customerName: customerName.isEmpty ? "Cliente Lavoratto" : customerName,
             productName: item.productName,
             customizationSummary: item.customizationSummary,
             formulaId: item.formulaId,
@@ -316,7 +316,7 @@ enum AtelierStoreActions {
             }
         }
 
-        order.customerName = customerName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "Cliente do Ateliê" : customerName
+        order.customerName = customerName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "Cliente Lavoratto" : customerName
         order.quantity = safeQty
         order.unitSalePrice = max(0, unitSalePrice)
         order.discountAmount = max(0, discountAmount)

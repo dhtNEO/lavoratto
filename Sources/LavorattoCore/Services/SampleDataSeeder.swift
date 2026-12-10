@@ -9,6 +9,10 @@ public enum SampleDataSeeder {
 
         if existingSettings.isEmpty {
             context.insert(AtelierSettings())
+        } else {
+            for item in existingSettings where item.atelierName == "Lavoratto Ateliê" {
+                item.atelierName = "Lavoratto Fragrances"
+            }
         }
 
         guard existingIngredients.isEmpty else {
@@ -317,7 +321,7 @@ public enum SampleDataSeeder {
         ]
 
         let perfumeFormula = ProductFormula(
-            name: "Eau de Parfum Ateliê 50ml",
+            name: "Eau de Parfum Lavoratto 50ml",
             productType: .perfume,
             volumeLabel: "50 ml",
             wastePercentage: 5.0,
@@ -527,7 +531,7 @@ public enum SampleDataSeeder {
             ),
             OrderRecord(
                 customerName: "Juliana Costa",
-                productName: "Eau de Parfum Ateliê 50ml",
+                productName: "Eau de Parfum Lavoratto 50ml",
                 customizationSummary: "Baunilha & Amêndoas • Rótulo Ouro",
                 formulaId: perfumeFormula.id,
                 collectionId: colBaunilha.id,

@@ -108,7 +108,7 @@ enum WeeklyReminderScheduler {
         center.requestAuthorization(options: [.alert, .sound]) { granted, _ in
             guard granted else { return }
             let content = UNMutableNotificationContent()
-            content.title = "Lavoratto Ateliê"
+            content.title = "Lavoratto Fragrances"
             content.body = "Vamos fechar a semana da Lavoratto em 2 minutinhos?"
             content.sound = .default
 

@@ -14,7 +14,7 @@ enum AtelierResources {
         let candidateBundles: [Bundle] = {
             var list: [Bundle] = [Bundle.module]
             if let resourceURL = Bundle.main.resourceURL?
-                .appendingPathComponent("LavorattoAtelie_LavorattoAtelie.bundle"),
+                .appendingPathComponent("LavorattoFragrances_LavorattoFragrances.bundle"),
                let nestedBundle = Bundle(url: resourceURL) {
                 list.append(nestedBundle)
             }

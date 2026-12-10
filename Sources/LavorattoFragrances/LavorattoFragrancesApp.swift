@@ -6,6 +6,16 @@ import UserNotifications
 
 final class AtelierAppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
+        if let outputDir = ProcessInfo.processInfo.environment["LAVORATTO_EXPORT_SCREENSHOTS"],
+           !outputDir.isEmpty {
+            NSApp.setActivationPolicy(.regular)
+            Task { @MainActor in
+                await ScreenshotExporter.run(outputDirectory: outputDir)
+                NSApp.terminate(nil)
+            }
+            return
+        }
+
         NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)
         if WeeklyReminderScheduler.supportsSystemNotifications {
@@ -36,17 +46,13 @@ final class AtelierAppDelegate: NSObject, NSApplicationDelegate, UNUserNotificat
 }
 
 @main
-struct LavorattoAtelieApp: App {
+struct LavorattoFragrancesApp: App {
     @NSApplicationDelegateAdaptor(AtelierAppDelegate.self) private var appDelegate
     @State private var appearanceStore = AtelierAppearanceStore()
     let container: ModelContainer
 
     init() {
-        let appSupportURL = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
-            ?? URL(fileURLWithPath: NSTemporaryDirectory())
-        let storeFolder = appSupportURL.appendingPathComponent("LavorattoAtelie", isDirectory: true)
-        try? FileManager.default.createDirectory(at: storeFolder, withIntermediateDirectories: true)
-        let storeURL = storeFolder.appendingPathComponent("lavoratto.store")
+        let isScreenshotMode = !(ProcessInfo.processInfo.environment["LAVORATTO_EXPORT_SCREENSHOTS"] ?? "").isEmpty
 
         let schema = Schema([
             Ingredient.self,
@@ -61,18 +67,42 @@ struct LavorattoAtelieApp: App {
             AtelierSettings.self
         ])
 
-        let config = ModelConfiguration(url: storeURL)
+        let config: ModelConfiguration
+        if isScreenshotMode {
+            config = ModelConfiguration(isStoredInMemoryOnly: true)
+        } else {
+            let appSupportURL = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+                ?? URL(fileURLWithPath: NSTemporaryDirectory())
+            let storeFolder = appSupportURL.appendingPathComponent("LavorattoFragrances", isDirectory: true)
+            try? FileManager.default.createDirectory(at: storeFolder, withIntermediateDirectories: true)
+            let storeURL = storeFolder.appendingPathComponent("lavoratto.store")
+
+            let legacyFolder = appSupportURL.appendingPathComponent("LavorattoAtelie", isDirectory: true)
+            let legacyStoreURL = legacyFolder.appendingPathComponent("lavoratto.store")
+            if !FileManager.default.fileExists(atPath: storeURL.path),
+               FileManager.default.fileExists(atPath: legacyStoreURL.path) {
+                for suffix in ["", "-wal", "-shm"] {
+                    let src = URL(fileURLWithPath: legacyStoreURL.path + suffix)
+                    let dst = URL(fileURLWithPath: storeURL.path + suffix)
+                    if FileManager.default.fileExists(atPath: src.path) {
+                        try? FileManager.default.copyItem(at: src, to: dst)
+                    }
+                }
+            }
+            config = ModelConfiguration(url: storeURL)
+        }
+
         do {
             container = try ModelContainer(for: schema, configurations: [config])
         } catch {
-            fatalError("Não foi possível abrir o banco de dados do Ateliê: \(error)")
+            fatalError("Não foi possível abrir o banco de dados da Lavoratto Fragrances: \(error)")
         }
 
         SampleDataSeeder.seedIfNeeded(context: container.mainContext)
     }
 
     var body: some Scene {
-        WindowGroup("Lavoratto Ateliê") {
+        WindowGroup("Lavoratto Fragrances") {
             RootNavigationView()
                 .environment(appearanceStore)
                 .frame(minWidth: 1080, minHeight: 700)

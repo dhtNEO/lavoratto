@@ -454,7 +454,8 @@ struct LavorattoCoreTests {
         let orders = [
             OrderSnapshot(id: UUID(), customerName: "Camila Ferreira", productName: "Home Spray", customizationSummary: "Peônia & Rosas • Caixa Rosé", quantity: 2, unitCost: 40, unitSalePrice: 120, status: .delivered, orderedAt: now, deliveredAt: now),
             OrderSnapshot(id: UUID(), customerName: "camila ferreira", productName: "Difusor", customizationSummary: "Peônia & Rosas • Vidro Âmbar", quantity: 1, unitCost: 30, unitSalePrice: 95, status: .delivered, orderedAt: now, deliveredAt: now),
-            OrderSnapshot(id: UUID(), customerName: "Cliente do Ateliê", productName: "Spray", quantity: 1, unitCost: 40, unitSalePrice: 100, status: .delivered, orderedAt: now, deliveredAt: now)
+            OrderSnapshot(id: UUID(), customerName: "Cliente do Ateliê", productName: "Spray", quantity: 1, unitCost: 40, unitSalePrice: 100, status: .delivered, orderedAt: now, deliveredAt: now),
+            OrderSnapshot(id: UUID(), customerName: "Cliente Lavoratto", productName: "Spray", quantity: 1, unitCost: 40, unitSalePrice: 100, status: .delivered, orderedAt: now, deliveredAt: now)
         ]
         let profiles = CustomerNotebook.buildProfiles(from: orders)
         #expect(profiles.count == 1)
@@ -468,6 +469,7 @@ struct LavorattoCoreTests {
         )
         #expect(invite.contains("Camila"))
         #expect(invite.contains("Peônia & Rosas"))
+        #expect(invite.contains("Lavoratto Fragrances"))
     }
 
     @Test("SaleWorkflowMachine.repeating pre-fills order details and lands on final confirmation step")

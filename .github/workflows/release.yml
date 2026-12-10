@@ -1,0 +1,65 @@
+name: Release macOS DMG
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versão da release (ex.: 1.0.0)"
+        required: true
+        default: "1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve release version
+        id: version
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            RAW_VERSION="${{ github.event.inputs.version }}"
+          else
+            RAW_VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          echo "version=${RAW_VERSION#v}" >> "$GITHUB_OUTPUT"
+          echo "tag=v${RAW_VERSION#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Run LavorattoCore tests
+        run: swift test
+
+      - name: Build Lavoratto Fragrances.app & DMG
+        env:
+          APP_BUILD: ${{ github.run_number }}
+        run: |
+          chmod +x scripts/build-app.sh scripts/build-dmg.sh
+          ./scripts/build-dmg.sh "${{ steps.version.outputs.version }}"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: "Lavoratto Fragrances v${{ steps.version.outputs.version }}"
+          generate_release_notes: true
+          files: |
+            build/Lavoratto-Fragrances-v${{ steps.version.outputs.version }}.dmg
+            build/Lavoratto-Fragrances-v${{ steps.version.outputs.version }}.dmg.sha256
+          body: |
+            ## Lavoratto Fragrances para macOS (v${{ steps.version.outputs.version }})
+
+            ### Como instalar no Mac
+            1. Baixe o arquivo **`Lavoratto-Fragrances-v${{ steps.version.outputs.version }}.dmg`** abaixo.
+            2. Dê um duplo clique no `.dmg` e arraste **Lavoratto Fragrances** para a pasta **Aplicativos**.
+            3. Como o app ainda não é assinado com certificado Apple Developer pago, na primeira abertura o macOS pode exibir o aviso de aplicativo de desenvolvedor não identificado:
+               - Clique com o **botão direito** (ou segure `Control` + clique) em **Lavoratto Fragrances** dentro de Aplicativos e escolha **Abrir**, **ou**
+               - Abra **Ajustes do Sistema → Privacidade e Segurança**, role até o final e clique em **Abrir Mesmo Assim**.
+
+            > Seus dados ficam salvos localmente em `~/Library/Application Support/LavorattoFragrances/lavoratto.store` e são preservados entre atualizações.

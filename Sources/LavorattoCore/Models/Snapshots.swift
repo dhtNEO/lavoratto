@@ -386,7 +386,7 @@ public struct SettingsSnapshot: Sendable, Hashable {
     public let championUsageThreshold: Int
 
     public init(
-        atelierName: String = "Lavoratto Ateliê",
+        atelierName: String = "Lavoratto Fragrances",
         defaultWastePercentage: Double = 4.0,
         defaultPaymentFeePercentage: Double = 4.0,
         defaultTargetMarginPercentage: Double = 55.0,

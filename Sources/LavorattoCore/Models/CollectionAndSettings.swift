@@ -60,7 +60,7 @@ public final class AtelierSettings {
 
     public init(
         id: UUID = UUID(),
-        atelierName: String = "Lavoratto Ateliê",
+        atelierName: String = "Lavoratto Fragrances",
         defaultWastePercentage: Double = 4.0,
         defaultPaymentFeePercentage: Double = 4.0,
         defaultTargetMarginPercentage: Double = 55.0,

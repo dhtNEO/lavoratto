@@ -78,15 +78,28 @@ struct LavorattoCrest: View {
             }
 
             VStack(spacing: 1) {
-                Text(atelierName.uppercased())
-                    .font(.custom("Didot", size: 13))
-                    .tracking(3.4)
-                    .foregroundStyle(AtelierTheme.inkPrimary)
-                    .lineLimit(1)
+                if atelierName.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == "lavoratto fragrances" {
+                    Text("LAVORATTO")
+                        .font(.custom("Didot", size: 15))
+                        .tracking(4.2)
+                        .foregroundStyle(AtelierTheme.inkPrimary)
+                        .lineLimit(1)
 
-                Text("ateliê olfativo")
-                    .font(AtelierTheme.signatureScript(16))
-                    .foregroundStyle(AtelierTheme.accent)
+                    Text("Fragrances")
+                        .font(AtelierTheme.signatureScript(18))
+                        .foregroundStyle(AtelierTheme.accent)
+                } else {
+                    Text(atelierName.uppercased())
+                        .font(.custom("Didot", size: 13))
+                        .tracking(3.0)
+                        .foregroundStyle(AtelierTheme.inkPrimary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.72)
+
+                    Text("perfumaria autoral")
+                        .font(AtelierTheme.signatureScript(16))
+                        .foregroundStyle(AtelierTheme.accent)
+                }
             }
         }
         .frame(maxWidth: .infinity)

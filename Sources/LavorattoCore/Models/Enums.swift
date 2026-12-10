@@ -211,7 +211,7 @@ public enum SalesChannel: String, Codable, CaseIterable, Identifiable, Sendable 
         switch self {
         case .whatsapp: return "WhatsApp"
         case .instagram: return "Instagram"
-        case .inPerson: return "Presencial / Ateliê"
+        case .inPerson: return "Presencial / Loja"
         case .fair: return "Feira / Evento"
         case .other: return "Outro Canal"
         }

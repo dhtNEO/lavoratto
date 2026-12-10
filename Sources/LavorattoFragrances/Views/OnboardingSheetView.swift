@@ -274,7 +274,7 @@ struct StartFromZeroOnboardingSheet: View {
             volumeLabel: machine.volumeLabel,
             wastePercentage: machine.wastePercentage,
             targetMarginPercentage: machine.targetMarginPercentage,
-            notes: "Cadastrado no guia inicial do Ateliê",
+            notes: "Cadastrado no guia inicial da Lavoratto",
             imageData: imageData
         )
         context.insert(formula)

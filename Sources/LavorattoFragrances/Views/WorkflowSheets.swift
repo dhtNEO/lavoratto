@@ -301,7 +301,7 @@ struct SaleWizardSheet: View {
         VStack(alignment: .leading, spacing: 12) {
             GentleNoteLine(
                 glyph: .sparkle,
-                message: "\(machine.quantity)x \(currentProductName) para \(machine.customerName.isEmpty ? "Cliente do Ateliê" : machine.customerName) anotado com sucesso.",
+                message: "\(machine.quantity)x \(currentProductName) para \(machine.customerName.isEmpty ? "Cliente Lavoratto" : machine.customerName) anotado com sucesso.",
                 tint: AtelierTheme.positive,
                 background: AtelierTheme.positiveTint
             )

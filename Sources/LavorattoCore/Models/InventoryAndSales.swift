@@ -76,7 +76,7 @@ public final class OrderRecord {
 
     public init(
         id: UUID = UUID(),
-        customerName: String = "Cliente do Ateliê",
+        customerName: String = "Cliente Lavoratto",
         productName: String,
         customizationSummary: String = "",
         formulaId: UUID? = nil,

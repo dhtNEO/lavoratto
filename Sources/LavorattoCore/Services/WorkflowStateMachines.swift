@@ -252,7 +252,7 @@ public enum FormulaWorkflowStep: Int, CaseIterable, Sendable, Equatable {
         case .basics: return "Qual é o produto?"
         case .ingredients: return "O que vai dentro dele?"
         case .pricing: return "Quanto custa e por quanto vender?"
-        case .done: return "Produto salvo no Ateliê"
+        case .done: return "Produto salvo no catálogo"
         }
     }
 
@@ -846,7 +846,7 @@ public enum OnboardingStep: Int, CaseIterable, Sendable, Equatable {
         case .welcome: return "Sem planilhas nem complicação — em 2 minutinhos você descobre o custo real dele."
         case .coreIngredients: return "Informe o tamanho e o preço da embalagem que você compra (eu faço a conta)."
         case .revealPrice: return "Compare com o preço que você cobra hoje e adicione uma foto se quiser."
-        case .done: return "Agora o seu Ateliê já sabe seu custo real, estoque e lucro."
+        case .done: return "Agora a Lavoratto Fragrances já sabe seu custo real, estoque e lucro."
         }
     }
 }

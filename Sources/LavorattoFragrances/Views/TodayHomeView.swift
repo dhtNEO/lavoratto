@@ -143,7 +143,7 @@ struct TodayHomeView: View {
                             .frame(width: 44, height: 44)
                             .background(Circle().fill(AtelierTheme.accentTint))
                         VStack(alignment: .leading, spacing: 3) {
-                            Text("Seu ateliê está pronto para começar do zero")
+                            Text("A Lavoratto Fragrances está pronta para começar do zero")
                                 .font(AtelierTheme.editorialSubtitle(17))
                                 .foregroundStyle(AtelierTheme.inkPrimary)
                             Text("Vamos cadastrar em 2 minutinhos o produto que você mais vende?")

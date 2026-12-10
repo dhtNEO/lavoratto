@@ -7,7 +7,7 @@ public enum ExportService: Sendable {
         quantity: Int,
         unitPrice: Double,
         totalPrice: Double,
-        atelierName: String = "Lavoratto Ateliê"
+        atelierName: String = "Lavoratto Fragrances"
     ) -> String {
         let unitBRL = formatBRL(unitPrice)
         let totalBRL = formatBRL(totalPrice)
@@ -32,7 +32,7 @@ public enum ExportService: Sendable {
     public static func whatsappCustomerInviteText(
         customerName: String,
         favoriteAroma: String,
-        atelierName: String = "Lavoratto Ateliê"
+        atelierName: String = "Lavoratto Fragrances"
     ) -> String {
         let firstName = customerName
             .trimmingCharacters(in: .whitespacesAndNewlines)
@@ -42,7 +42,7 @@ public enum ExportService: Sendable {
         return """
         Oi, \(firstName)! Tudo bem? 🌸
         Aqui é da *\(atelierName)*. Lembrei de você porque sei que você gosta muito de *\(favoriteAroma)*!
-        Acabei de preparar novidades e algumas peças especiais disponíveis no ateliê — quer que eu te mande as fotos e os valores? ✨
+        Acabei de preparar novidades e algumas peças especiais disponíveis na Lavoratto — quer que eu te mande as fotos e os valores? ✨
         """
     }
 

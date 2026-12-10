@@ -48,7 +48,7 @@ public enum CustomerNotebook: Sendable {
             let trimmed = order.customerName.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !trimmed.isEmpty else { continue }
             let key = trimmed.lowercased()
-            guard key != "cliente do ateliê" && key != "cliente" else { continue }
+            guard key != "cliente lavoratto" && key != "cliente do ateliê" && key != "cliente" else { continue }
             grouped[key, default: []].append(order)
         }
 

@@ -2,7 +2,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "LavorattoAtelie",
+    name: "LavorattoFragrances",
     defaultLocalization: "pt-BR",
     platforms: [
         .macOS(.v15)
@@ -13,8 +13,8 @@ let package = Package(
             targets: ["LavorattoCore"]
         ),
         .executable(
-            name: "LavorattoAtelie",
-            targets: ["LavorattoAtelie"]
+            name: "LavorattoFragrances",
+            targets: ["LavorattoFragrances"]
         )
     ],
     targets: [
@@ -23,9 +23,9 @@ let package = Package(
             path: "Sources/LavorattoCore"
         ),
         .executableTarget(
-            name: "LavorattoAtelie",
+            name: "LavorattoFragrances",
             dependencies: ["LavorattoCore"],
-            path: "Sources/LavorattoAtelie",
+            path: "Sources/LavorattoFragrances",
             resources: [
                 .process("Resources")
             ]

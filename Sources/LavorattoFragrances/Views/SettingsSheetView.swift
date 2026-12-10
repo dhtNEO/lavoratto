@@ -55,7 +55,7 @@ private struct AtelierSettingsWindowContent: View {
                 VStack(alignment: .leading, spacing: 5) {
                     Text("CONFIGURAÇÕES")
                         .microEyebrow()
-                    Text("Preferências do Ateliê")
+                    Text("Preferências")
                         .font(AtelierTheme.editorialTitle(24))
                         .foregroundStyle(AtelierTheme.inkPrimary)
                     Text("Aparência, padrões das fórmulas, verba criativa e lembretes.")
@@ -65,7 +65,7 @@ private struct AtelierSettingsWindowContent: View {
 
                 // Aparência (Claro / Escuro / Sistema)
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("APARÊNCIA DO ATELIÊ")
+                    Text("APARÊNCIA")
                         .microEyebrow()
 
                     AtelierSegmentedControl(
@@ -82,10 +82,10 @@ private struct AtelierSettingsWindowContent: View {
                         .microEyebrow()
 
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Nome do ateliê")
+                        Text("Nome da marca")
                             .font(AtelierTheme.bodyFont(12))
                             .foregroundStyle(AtelierTheme.inkSecondary)
-                        TextField("Lavoratto Ateliê", text: $settings.atelierName)
+                        TextField("Lavoratto Fragrances", text: $settings.atelierName)
                             .atelierField()
                     }
 
@@ -212,9 +212,9 @@ private struct AtelierSettingsWindowContent: View {
                 }
                 .quietCard(padding: 18)
 
-                // Dados do Ateliê
+                // Dados da Lavoratto
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("DADOS DO ATELIÊ")
+                    Text("DADOS DA LAVORATTO")
                         .microEyebrow()
 
                     HStack(spacing: 12) {
