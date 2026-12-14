@@ -44,7 +44,8 @@ chmod +x "$MACOS_DIR/LavorattoFragrances"
 if [[ -d "$RESOURCE_BUNDLE" ]]; then
   cp -R "$RESOURCE_BUNDLE" "$RESOURCES_DIR/"
 else
-  echo "Aviso: resource bundle não encontrado em $RESOURCE_BUNDLE"
+  echo "Erro: resource bundle não encontrado em $RESOURCE_BUNDLE"
+  exit 1
 fi
 
 cat > "$CONTENTS_DIR/Info.plist" << PLIST
