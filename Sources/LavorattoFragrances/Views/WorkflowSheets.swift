@@ -25,7 +25,7 @@ struct SaleWizardSheet: View {
     @State private var copiedQuote = false
 
     private var ingredientById: [UUID: Ingredient] {
-        Dictionary(uniqueKeysWithValues: ingredients.map { ($0.id, $0) })
+        Dictionary(ingredients.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
     }
 
     private var availableReadyItems: [ReadyStockItem] {
@@ -810,7 +810,7 @@ struct FormulaWizardSheet: View {
     @State private var imageData: Data? = nil
 
     private var ingredientById: [UUID: Ingredient] {
-        Dictionary(uniqueKeysWithValues: ingredients.map { ($0.id, $0) })
+        Dictionary(ingredients.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
     }
 
     private var costBreakdown: FormulaCostBreakdown {

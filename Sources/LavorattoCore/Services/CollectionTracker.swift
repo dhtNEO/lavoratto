@@ -70,7 +70,13 @@ public enum CollectionTracker: Sendable {
             referenceUnitPrice = max(1, collection.targetUnitPrice * 0.96)
         }
 
-        let unitsNeeded = remaining > 0.01 ? Int(ceil(remaining / max(1, referenceUnitPrice))) : 0
+        let unitsNeeded: Int
+        if remaining > 0.01 {
+            let raw = remaining / max(1, referenceUnitPrice)
+            unitsNeeded = (raw.isFinite && raw > 0) ? Int(min(Double(Int.max / 2), ceil(raw))) : 0
+        } else {
+            unitsNeeded = 0
+        }
         let ratio: Double
         if totalInvestment > 0 {
             ratio = min(1.0, max(0.0, revenueAfterFees / totalInvestment))

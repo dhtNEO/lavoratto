@@ -184,7 +184,7 @@ public enum ShelfAdvisor: Sendable {
         criticalDays: Int = 60,
         championUsageThreshold: Int = 5
     ) -> [CraftIdea] {
-        let byId = Dictionary(uniqueKeysWithValues: ingredients.map { ($0.id, $0) })
+        let byId = Dictionary(ingredients.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         let essences = ingredients.filter { $0.category == .essence && $0.stockQuantity > 0 }
         var ideas: [CraftIdea] = []
         var seenSignatures = Set<String>()
@@ -234,7 +234,9 @@ public enum ShelfAdvisor: Sendable {
                 if missingIngredient || effectiveItems.isEmpty { continue }
 
                 let maxUnits = effectiveItems.map { pair in
-                    Int(floor(pair.ingredient.stockQuantity / pair.quantity))
+                    let raw = pair.ingredient.stockQuantity / pair.quantity
+                    guard raw.isFinite && raw > 0 else { return 0 }
+                    return Int(min(Double(Int.max / 2), floor(raw)))
                 }.min() ?? 0
 
                 guard maxUnits >= 1 else { continue }

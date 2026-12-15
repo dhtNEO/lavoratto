@@ -595,4 +595,52 @@ struct LavorattoCoreTests {
         #expect(fetched.first(where: { $0.name == "Perfume 50ml" })?.imageData == sampleBytes)
         #expect(fetched.first(where: { $0.name == "Difusor 200ml" })?.imageData == nil)
     }
+
+    @Test("Numeric edge cases in VolumeSimulator and CollectionTracker never overflow")
+    func numericEdgeCasesSafe() {
+        let extremeVolume = VolumeSimulator.simulate(
+            smallQty: 100,
+            smallTotalPrice: 50,
+            bulkQty: 1_000_000_000,
+            bulkTotalPrice: 499_999_999.9,
+            usagePerProduct: 0.0001,
+            estimatedMonthlyProducts: 0.1
+        )
+        #expect(extremeVolume.productsToRecoverExtraCash >= 0)
+        #expect(extremeVolume.monthsOfStockAtCurrentPace.isFinite)
+
+        let zeroQtySim = VolumeSimulator.simulate(
+            smallQty: 0,
+            smallTotalPrice: 0,
+            bulkQty: 0,
+            bulkTotalPrice: 0,
+            usagePerProduct: 0,
+            estimatedMonthlyProducts: 0
+        )
+        #expect(zeroQtySim.productsToRecoverExtraCash == 0)
+        #expect(zeroQtySim.verdict == .notWorthIt)
+
+        let col = CollectionSnapshot(id: UUID(), name: "Coleção Extremo", plannedUnits: 10, extraInvestmentCost: 1_000_000_000_000, targetUnitPrice: 0)
+        let progress = CollectionTracker.progress(for: col, orders: [], purchases: [], readyStock: [])
+        #expect(progress.unitsNeededToBreakEven >= 0)
+        #expect(progress.progressRatio == 0)
+    }
+
+    @Test("ShelfAdvisor handles duplicate ingredient IDs safely")
+    func shelfAdvisorDuplicateIdsSafe() {
+        let dupId = UUID()
+        let ing1 = IngredientSnapshot(id: dupId, name: "Essência Floral A", category: .essence, unit: .milliliter, stockQuantity: 100, minimumStock: 20, averageUnitCost: 0.5)
+        let ing2 = IngredientSnapshot(id: dupId, name: "Essência Floral B", category: .essence, unit: .milliliter, stockQuantity: 200, minimumStock: 20, averageUnitCost: 0.6)
+        let formula = FormulaSnapshot(
+            id: UUID(),
+            name: "Spray Teste",
+            productType: .homeSpray,
+            items: [
+                FormulaItemSnapshot(id: UUID(), ingredientId: dupId, ingredientName: "Essência Floral A", slotRole: .essence, quantity: 20)
+            ]
+        )
+        let ideas = ShelfAdvisor.generateCraftIdeas(formulas: [formula], ingredients: [ing1, ing2])
+        #expect(!ideas.isEmpty)
+        #expect(ideas[0].maxBuildableUnits == 5)
+    }
 }

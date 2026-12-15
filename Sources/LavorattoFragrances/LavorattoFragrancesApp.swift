@@ -67,8 +67,10 @@ struct LavorattoFragrancesApp: App {
             AtelierSettings.self
         ])
 
+        let storeURLForRecovery: URL?
         let config: ModelConfiguration
         if isScreenshotMode {
+            storeURLForRecovery = nil
             config = ModelConfiguration(isStoredInMemoryOnly: true)
         } else {
             let appSupportURL = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
@@ -89,13 +91,32 @@ struct LavorattoFragrancesApp: App {
                     }
                 }
             }
+            storeURLForRecovery = storeURL
             config = ModelConfiguration(url: storeURL)
         }
 
-        do {
-            container = try ModelContainer(for: schema, configurations: [config])
-        } catch {
-            fatalError("Não foi possível abrir o banco de dados da Lavoratto Fragrances: \(error)")
+        if let persistentContainer = try? ModelContainer(for: schema, configurations: [config]) {
+            container = persistentContainer
+        } else if let storeURL = storeURLForRecovery {
+            let timestamp = Int(Date().timeIntervalSince1970)
+            for suffix in ["", "-wal", "-shm"] {
+                let src = URL(fileURLWithPath: storeURL.path + suffix)
+                let backup = URL(fileURLWithPath: "\(storeURL.path).backup-\(timestamp)\(suffix)")
+                if FileManager.default.fileExists(atPath: src.path) {
+                    try? FileManager.default.moveItem(at: src, to: backup)
+                }
+            }
+            if let freshContainer = try? ModelContainer(for: schema, configurations: [ModelConfiguration(url: storeURL)]) {
+                container = freshContainer
+            } else if let memoryContainer = try? ModelContainer(for: schema, configurations: [ModelConfiguration(isStoredInMemoryOnly: true)]) {
+                container = memoryContainer
+            } else {
+                fatalError("Não foi possível iniciar o armazenamento da Lavoratto Fragrances.")
+            }
+        } else if let memoryContainer = try? ModelContainer(for: schema, configurations: [ModelConfiguration(isStoredInMemoryOnly: true)]) {
+            container = memoryContainer
+        } else {
+            fatalError("Não foi possível iniciar o armazenamento da Lavoratto Fragrances.")
         }
 
         SampleDataSeeder.seedIfNeeded(context: container.mainContext)

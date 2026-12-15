@@ -565,7 +565,7 @@ public struct KitWorkflowMachine: Sendable, Equatable {
         formulas: [FormulaSnapshot],
         extraItems: [KitExtraItem]
     ) -> [FormulaDraftSlot] {
-        let formulaById = Dictionary(uniqueKeysWithValues: formulas.map { ($0.id, $0) })
+        let formulaById = Dictionary(formulas.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
 
         struct MergeKey: Hashable {
             let ingredientId: UUID

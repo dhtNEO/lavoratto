@@ -1,6 +1,7 @@
 import Foundation
 import LavorattoCore
 
+@MainActor
 enum AtelierFormat {
     private static let brlFormatter: NumberFormatter = {
         let f = NumberFormatter()
@@ -36,21 +37,25 @@ enum AtelierFormat {
     }()
 
     static func brl(_ value: Double) -> String {
-        brlFormatter.string(from: NSNumber(value: value)) ?? "R$ 0,00"
+        let safe = value.isFinite ? value : 0
+        return brlFormatter.string(from: NSNumber(value: safe)) ?? "R$ 0,00"
     }
 
     static func unitCost(_ value: Double, unit: MeasurementUnit) -> String {
-        let formatted = String(format: "%.3f", value).replacingOccurrences(of: ".", with: ",")
+        let safe = value.isFinite ? value : 0
+        let formatted = String(format: "%.3f", safe).replacingOccurrences(of: ".", with: ",")
         return "R$ \(formatted)/\(unit.shortLabel)"
     }
 
     static func quantity(_ value: Double, unit: MeasurementUnit) -> String {
-        let number = decimalFormatter.string(from: NSNumber(value: value)) ?? "\(value)"
+        let safe = value.isFinite ? value : 0
+        let number = decimalFormatter.string(from: NSNumber(value: safe)) ?? "\(safe)"
         return "\(number) \(unit.shortLabel)"
     }
 
     static func percent(_ value: Double) -> String {
-        let number = decimalFormatter.string(from: NSNumber(value: value)) ?? "\(value)"
+        let safe = value.isFinite ? value : 0
+        let number = decimalFormatter.string(from: NSNumber(value: safe)) ?? "\(safe)"
         return "\(number)%"
     }
 

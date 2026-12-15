@@ -50,7 +50,7 @@ struct ProductsView: View {
     }
 
     private var ingredientById: [UUID: Ingredient] {
-        Dictionary(uniqueKeysWithValues: ingredients.map { ($0.id, $0) })
+        Dictionary(ingredients.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
     }
 
     var body: some View {

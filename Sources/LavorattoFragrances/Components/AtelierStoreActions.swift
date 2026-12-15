@@ -63,7 +63,7 @@ enum AtelierStoreActions {
         at date: Date = Date()
     ) {
         let qty = max(1, quantity)
-        let byId = Dictionary(uniqueKeysWithValues: allIngredients.map { ($0.id, $0) })
+        let byId = Dictionary(allIngredients.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         for slice in usageSlices {
             guard let ingredient = byId[slice.ingredientId] else { continue }
             let totalUsed = slice.quantityPerUnit * Double(qty)
@@ -80,7 +80,7 @@ enum AtelierStoreActions {
         allIngredients: [Ingredient]
     ) {
         let qty = max(1, quantity)
-        let byId = Dictionary(uniqueKeysWithValues: allIngredients.map { ($0.id, $0) })
+        let byId = Dictionary(allIngredients.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         for slice in usageSlices {
             guard let ingredient = byId[slice.ingredientId] else { continue }
             let totalRestored = slice.quantityPerUnit * Double(qty)

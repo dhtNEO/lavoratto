@@ -1,5 +1,5 @@
 import Foundation
-@preconcurrency import UserNotifications
+import UserNotifications
 
 extension Notification.Name {
     static let openWeeklyRitual = Notification.Name("lavoratto.openWeeklyRitual")
@@ -15,7 +15,7 @@ enum WeeklyReminderScheduler {
     private static let notificationId = "lavoratto.weekly.ritual"
 
     static var supportsSystemNotifications: Bool {
-        Bundle.main.bundleIdentifier != nil
+        Bundle.main.bundleIdentifier != nil && Bundle.main.bundleURL.pathExtension == "app"
     }
 
     static var isEnabled: Bool {
@@ -105,22 +105,27 @@ enum WeeklyReminderScheduler {
         let targetMinute = minute
         let requestId = notificationId
 
-        center.requestAuthorization(options: [.alert, .sound]) { granted, _ in
-            guard granted else { return }
-            let content = UNMutableNotificationContent()
-            content.title = "Lavoratto Fragrances"
-            content.body = "Vamos fechar a semana da Lavoratto em 2 minutinhos?"
-            content.sound = .default
+        Task {
+            do {
+                let center = UNUserNotificationCenter.current()
+                let granted = try await center.requestAuthorization(options: [.alert, .sound])
+                guard granted else { return }
 
-            var dateComponents = DateComponents()
-            dateComponents.weekday = targetWeekday
-            dateComponents.hour = targetHour
-            dateComponents.minute = targetMinute
+                let content = UNMutableNotificationContent()
+                content.title = "Lavoratto Fragrances"
+                content.body = "Vamos fechar a semana da Lavoratto em 2 minutinhos?"
+                content.sound = .default
 
-            let trigger = UNCalendarNotificationTrigger(dateMatching: dateComponents, repeats: true)
-            let request = UNNotificationRequest(identifier: requestId, content: content, trigger: trigger)
-            Task { @MainActor in
-                try? await UNUserNotificationCenter.current().add(request)
+                var dateComponents = DateComponents()
+                dateComponents.weekday = targetWeekday
+                dateComponents.hour = targetHour
+                dateComponents.minute = targetMinute
+
+                let trigger = UNCalendarNotificationTrigger(dateMatching: dateComponents, repeats: true)
+                let request = UNNotificationRequest(identifier: requestId, content: content, trigger: trigger)
+                try await center.add(request)
+            } catch {
+                // Ignore notification scheduling errors if permission was denied or unavailable.
             }
         }
     }

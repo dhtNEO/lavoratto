@@ -11,8 +11,10 @@ enum AtelierImageProcessor {
     ) -> Data? {
         var proposed = NSRect(origin: .zero, size: image.size)
         let cgImage = image.cgImage(forProposedRect: &proposed, context: nil, hints: nil)
-        let srcWidth = CGFloat(cgImage?.width ?? Int(image.size.width))
-        let srcHeight = CGFloat(cgImage?.height ?? Int(image.size.height))
+        let fallbackW = image.size.width.isFinite ? max(0, image.size.width) : 0
+        let fallbackH = image.size.height.isFinite ? max(0, image.size.height) : 0
+        let srcWidth = CGFloat(cgImage?.width ?? Int(min(16384.0, fallbackW)))
+        let srcHeight = CGFloat(cgImage?.height ?? Int(min(16384.0, fallbackH)))
         guard srcWidth > 0, srcHeight > 0 else { return nil }
 
         let largestSide = max(srcWidth, srcHeight)
@@ -72,9 +74,9 @@ enum AtelierImageProcessor {
         return nil
     }
 
-    static func loadDroppedImage(
+    nonisolated static func loadDroppedImage(
         from providers: [NSItemProvider],
-        completion: @escaping @MainActor (Data?) -> Void
+        completion: @escaping @Sendable @MainActor (Data?) -> Void
     ) -> Bool {
         for provider in providers {
             if provider.hasItemConformingToTypeIdentifier(UTType.image.identifier) {

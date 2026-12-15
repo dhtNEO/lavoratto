@@ -77,7 +77,8 @@ public enum VolumeSimulator: Sendable {
 
         let productsToRecover: Int
         if savingsPerProduct > 0.001 && extraCash > 0 {
-            productsToRecover = Int(ceil(extraCash / savingsPerProduct))
+            let raw = extraCash / savingsPerProduct
+            productsToRecover = (raw.isFinite && raw > 0) ? Int(min(Double(Int.max / 2), ceil(raw))) : 0
         } else {
             productsToRecover = 0
         }
